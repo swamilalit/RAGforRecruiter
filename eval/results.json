@@ -1,0 +1,148 @@
+{
+  "n_queries": 64,
+  "n_chunks": 320,
+  "k": 10,
+  "retrievers": {
+    "BM25": {
+      "latency_ms": 0.2,
+      "by_type": {
+        "keyword": {
+          "recall@5": 0.99,
+          "recall@10": 0.99,
+          "mrr": 0.976,
+          "ndcg@10": 0.986,
+          "n": 21
+        },
+        "all": {
+          "recall@5": 0.882,
+          "recall@10": 0.891,
+          "mrr": 0.915,
+          "ndcg@10": 0.883,
+          "n": 64
+        },
+        "paraphrase": {
+          "recall@5": 0.462,
+          "recall@10": 0.477,
+          "mrr": 0.696,
+          "ndcg@10": 0.501,
+          "n": 13
+        },
+        "company": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "n": 12
+        },
+        "person": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "n": 15
+        },
+        "compound": {
+          "recall@5": 0.889,
+          "recall@10": 1.0,
+          "mrr": 0.667,
+          "ndcg@10": 0.765,
+          "n": 3
+        }
+      }
+    },
+    "Dense (bge-small)": {
+      "latency_ms": 16.2,
+      "by_type": {
+        "keyword": {
+          "recall@5": 0.962,
+          "recall@10": 0.967,
+          "mrr": 0.976,
+          "ndcg@10": 0.967,
+          "n": 21
+        },
+        "all": {
+          "recall@5": 0.885,
+          "recall@10": 0.871,
+          "mrr": 0.91,
+          "ndcg@10": 0.871,
+          "n": 64
+        },
+        "paraphrase": {
+          "recall@5": 0.677,
+          "recall@10": 0.615,
+          "mrr": 0.785,
+          "ndcg@10": 0.632,
+          "n": 13
+        },
+        "company": {
+          "recall@5": 1.0,
+          "recall@10": 0.958,
+          "mrr": 1.0,
+          "ndcg@10": 0.973,
+          "n": 12
+        },
+        "person": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "n": 15
+        },
+        "compound": {
+          "recall@5": 0.222,
+          "recall@10": 0.306,
+          "mrr": 0.178,
+          "ndcg@10": 0.178,
+          "n": 3
+        }
+      }
+    },
+    "Hybrid (RRF)": {
+      "latency_ms": 13.8,
+      "by_type": {
+        "keyword": {
+          "recall@5": 0.981,
+          "recall@10": 0.99,
+          "mrr": 0.976,
+          "ndcg@10": 0.985,
+          "n": 21
+        },
+        "all": {
+          "recall@5": 0.899,
+          "recall@10": 0.927,
+          "mrr": 0.935,
+          "ndcg@10": 0.912,
+          "n": 64
+        },
+        "paraphrase": {
+          "recall@5": 0.677,
+          "recall@10": 0.677,
+          "mrr": 0.783,
+          "ndcg@10": 0.672,
+          "n": 13
+        },
+        "company": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "n": 12
+        },
+        "person": {
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr": 1.0,
+          "ndcg@10": 1.0,
+          "n": 15
+        },
+        "compound": {
+          "recall@5": 0.389,
+          "recall@10": 0.917,
+          "mrr": 0.714,
+          "ndcg@10": 0.655,
+          "n": 3
+        }
+      }
+    }
+  }
+}
