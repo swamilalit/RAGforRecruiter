@@ -16,3 +16,25 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest -q
+
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t ragrecruiter:ci .
+      - name: Smoke test (app starts and indexes the sample resumes)
+        run: |
+          docker run -d --name app -p 8501:8501 ragrecruiter:ci
+          for i in $(seq 1 30); do curl -sf localhost:8501/_stcore/health && break; sleep 2; done
+          curl -sf localhost:8501/_stcore/health | grep -q ok
+          docker run --rm --entrypoint ragrecruiter ragrecruiter:ci ask "Who knows Kubernetes?" --retrieve-only | tee /dev/stderr | grep -q Experience
+      - name: Push to GHCR
+        if: github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker tag ragrecruiter:ci ghcr.io/swamilalit/ragforrecruiter:latest
+          docker tag ragrecruiter:ci ghcr.io/swamilalit/ragforrecruiter:${{ github.sha }}
+          docker push --all-tags ghcr.io/swamilalit/ragforrecruiter

@@ -66,6 +66,13 @@ ragrecruiter ask "Who has led a team and knows Kubernetes?"
 streamlit run app/streamlit_app.py                # upload your own resumes in the sidebar
 ```
 
+Docker (CI builds this image, checks the app's health endpoint and a retrieval query, and publishes it to GHCR):
+
+```bash
+docker build -t ragrecruiter .
+docker run -p 8501:8501 -e ANTHROPIC_API_KEY ragrecruiter     # http://localhost:8501
+```
+
 Reproduce the benchmark and tests:
 
 ```bash
