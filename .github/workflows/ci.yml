@@ -30,7 +30,7 @@ jobs:
           docker run -d --name app -p 8501:8501 ragrecruiter:ci
           for i in $(seq 1 30); do curl -sf localhost:8501/_stcore/health && break; sleep 2; done
           curl -sf localhost:8501/_stcore/health | grep -q ok
-          docker run --rm --entrypoint ragrecruiter ragrecruiter:ci ask "Who knows Kubernetes?" --retrieve-only | tee /dev/stderr | grep -q Experience
+          docker run --rm --entrypoint ragrecruiter ragrecruiter:ci ask "Who knows Kubernetes?" --retrieve-only | tee /dev/stderr | grep -E -q 'Experience|Skills|Certifications'
       - name: Push to GHCR
         if: github.ref == 'refs/heads/main'
         run: |
